@@ -1,17 +1,20 @@
-import os
+"""Emit the entry: a bug report where the reporter caused the bug."""
 
-ENTRY = (
+from pathlib import Path
+
+LINE = (
     "Bug: smoke alarm won't stop beeping since I took its battery out "
-    "to stop the beeping. It's in the trash now, beeping at the raccoons."
+    "to stop the beeping. It's in the trash now, "
+    "beeping at the raccoons."
 )
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    print(ENTRY)
+def emit() -> None:
+    target = Path("/output")
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(LINE, flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
