@@ -2,7 +2,7 @@ import os
 
 ENTRY = (
     "Bug: smoke alarm won't stop beeping since I took its battery out "
-    "to stop the beeping"
+    "to stop the beeping. It's in the trash now, beeping at the raccoons."
 )
 
 
